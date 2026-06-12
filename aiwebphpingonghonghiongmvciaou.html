@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/zh-php4mvc-janvier-2004/ai-webphp-ingonghenguhonghiong-mvc-iaou.html">
+        <link rel="canonical" href="https://stahe.github.io/zh-php4mvc-janvier-2004/aiwebphpingonghonghiongmvciaou.html">
       
       
         <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="webphp-e-mvc-aiaanga.html">
+        <link rel="next" href="iu-webphp-e-mvc-aiaanga.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>1. 在 Web/PHP 应用程序中使用 MVC 架构 - PHP4 Web 应用程序的 MVC 开发方法</title>
+        <title>1. 在Web/PHP应用中使用MVC架构 - PHP4 Web 应用程序的 MVC 开发方法</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-webphp-mvc" class="md-skip">
+        <a href="#1-webphpmvc" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. 在 Web/PHP 应用程序中使用 MVC 架构
+              1. 在Web/PHP应用中使用MVC架构
             
           </span>
         </div>
@@ -312,14 +314,14 @@
         
       
       
-      <a href="ai-webphp-ingonghenguhonghiong-mvc-iaou.html" class="md-nav__link md-nav__link--active">
+      <a href="aiwebphpingonghonghiongmvciaou.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. 在 Web/PHP 应用程序中使用 MVC 架构
+    1. 在Web/PHP应用中使用MVC架构
   
 
     
@@ -340,14 +342,14 @@
   
   
     <li class="md-nav__item">
-      <a href="webphp-e-mvc-aiaanga.html" class="md-nav__link">
+      <a href="iu-webphp-e-mvc-aiaanga.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Web/PHP 的 MVC 开发方法
+    2. 基于 Web/PHP 的 MVC 开发方法
   
 
     
@@ -431,38 +433,52 @@
 
 
 
-<p><a id="refheading29946107341754"></a></p>
-<h1 id="1-webphp-mvc">1. <span style="color: #365f91"><strong><span style="color: #365f91">在 Web/PHP 应用程序中使用 MVC 架构</span></strong></span></h1>
-<p>该文档的PDF版本可在此处获取 |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBHmn45wV9YQaDTArjGTS3FAfQ3mqBdYbIlfj6aKSzeNEQ?e=lbxJ9f">HERE</a>|。</p>
-<p>该文档的源代码可在此处获取 |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDgz1c4n6lMQ4WX_YSZCzLsAYqKTSV5K2jUvNmleRC5GWo?e=nUShaz">HERE</a>|。</p>
-<p>MVC（模型-视图-控制器）模式旨在明确划分展示层、处理层和数据访问层。遵循此模式的 Web 应用程序将采用以下结构：</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000400000000BB4D654A99.png" width="512" height="94" style="display:inline-block; margin:4px;width:13.547cm;height:2.475cm;" class="odt-zoomable" data-zoom-src="images/1000000000000400000000BB4D654A99.png" /></td></tr></table>
+<p><span id="refheading29946107341754" name="refheading29946107341754" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-webphpmvc">1. <span style="color: #365f91">在Web/PHP应用中使用MVC架构</span></h1>
+<p>该文档的 PDF 架构已发布 |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBHmn45wV9YQaDTArjGTS3FAfQ3mqBdYbIlfj6aKSzeNEQ?e=MnQYPZ">HERE</a>|。</p>
+<p>文档中的代码可通过 |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDgz1c4n6lMQ4WX_YSZCzLsAYqKTSV5K2jUvNmleRC5GWo?e=3qYCGP">HERE</a>| 获取。</p>
+<p>MVC 模型（模型-视图-控制器）旨在明确分离展示层、处理层和数据访问层。遵循该模型的 Web 应用程序将采用以下架构：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000400000000BB4D654A99.png" width="512" height="94" style="display:inline-block; margin:4px;width:13.547cm;height:2.475cm;" class="odt-zoomable" data-zoom-src="images/1000000000000400000000BB4D654A99.png" /></td></tr></table>
 
-<p>这种架构通常被称为三层架构：</p>
+<p>此类架构通常被称为三层架构：</p>
 <ul>
-<li>用户界面是视图（V）</li>
-<li>应用程序逻辑是控制器（C）</li>
-<li>数据源是模型（M）</li>
+  <li>用户界面即视图（V）
+  </li>
+  <li>业务逻辑是控制器（C）
+  </li>
+  <li>数据源即模型（M）
+  </li>
 </ul>
-<p><strong>用户界面</strong>通常是网页浏览器，但也可能是通过网络向 Web 服务发送 HTTP 请求并格式化接收结果的独立应用程序。<strong>应用逻辑</strong>由处理用户请求的脚本组成。 <strong>数据源</strong>通常是数据库，但也可能是简单的平面文件、LDAP目录、远程Web服务等。保持这三个实体之间高度的独立性符合开发者的最佳利益，这样如果其中一个发生变化，另外两个就不必改变，或者只需进行最小的调整。</p>
-<p>MVC 架构非常适合使用面向对象语言编写的 Web 应用程序。PHP 语言（4.x 版本）并非面向对象的。尽管如此，开发者仍可通过精心设计代码结构和应用程序架构，使其更紧密地契合 MVC 模型：</p>
-<ul>
-<li>我们将把应用程序的业务逻辑放置在与负责管理请求-响应交互的模块分开的模块中。MVC 架构如下所示：</li>
-</ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000061F000001BFD28D9CBA.png" width="680" height="194" style="display:inline-block; margin:4px;width:17.999cm;height:5.135cm;" class="odt-zoomable" data-zoom-src="images/100000000000061F000001BFD28D9CBA.png" /></td></tr></table>
 
-<p>在 [应用逻辑] 块中，我们可以区分：</p>
+<p><strong>用户界面</strong>通常是网页浏览器，但也可能是通过网络向Web服务发送请求HTTP并格式化其返回结果的独立应用程序。<strong>应用逻辑</strong>由处理用户请求的脚本组成。 数据源通常是数据库，但也可能是简单的平面文件、目录 LDAP、远程 Web 服务等。开发人员应确保这三个实体之间保持高度独立，以便其中一个发生变化时，另外两个无需或只需少量调整。</p>
+<p>MVC架构非常适合使用面向对象语言编写的Web应用程序。PHP（4.x）语言并非面向对象的。 不过，我们仍可通过优化代码结构和应用架构，使其更接近 MVC 模型：</p>
 <ul>
-<li>主程序或控制器，它作为应用程序的入口点。</li>
-<li>[操作] 模块，即负责执行用户请求的操作的一组脚本。</li>
-<li>[业务类] 模块，该模块汇集了应用程序逻辑所需的 PHP 模块。这些模块与客户端相互独立。例如，根据作为参数提供的特定信息计算税款的函数，无需关心该信息是如何获取的。</li>
-<li>[数据访问类] 模块，包含用于检索控制器所需数据的 PHP 模块，通常是持久化数据（数据库、文件等）</li>
-<li>视图生成器，负责将视图作为响应发送给客户端。 </li>
+  <li>将应用程序的业务逻辑置于与负责控制请求-响应交互的模块相分离的模块中。MVC架构如下所示：
+  </li>
 </ul>
-<p>在最简单的情况下，应用程序逻辑通常可简化为两个模块：</p>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000061F000001BFD28D9CBA.png" width="680" height="194" style="display:inline-block; margin:4px;width:17.999cm;height:5.135cm;" class="odt-zoomable" data-zoom-src="images/100000000000061F000001BFD28D9CBA.png" /></td></tr></table>
+
+<p>在 [Logique Applicative] 模块中，我们可以区分出：</p>
 <ul>
-<li>[控制]模块，负责处理客户端与服务端之间的通信：处理请求，生成各种响应</li>
-<li>[业务逻辑] 模块，该模块从 [控制器] 模块接收待处理的数据，并向其返回处理结果。此 [业务逻辑] 模块随后自行管理对持久化数据的访问。</li>
+  <li>主程序或控制器，它是应用程序的入口点。
+  </li>
+  <li>[Actions]模块，即负责执行用户请求操作的一组脚本。
+  </li>
+  <li>[Classes métier]模块，该模块汇集了应用程序逻辑所需的PHP模块。这些模块与客户端相互独立。例如，根据作为参数提供的特定信息计算税款的函数，无需关心这些参数是如何获取的。
+  </li>
+  <li>模块 [Classes d&#x27;accès aux données]，该模块集合了为控制器获取必要数据的 PHP 模块，通常是持久化数据（BD、文件等）
+  </li>
+  <li>生成视图并作为响应发送给客户端的生成器。 
+  </li>
+</ul>
+
+<p>在最简单的情况下，应用逻辑通常可简化为两个模块：</p>
+<ul>
+  <li>[contrôle] 模块负责客户端与服务端之间的交互：处理请求、生成各种响应
+  </li>
+  <li>[métier] 模块，该模块从 [contrôle] 模块接收待处理数据，并向其返回处理结果。该 [métier] 模块随后自行管理对持久化数据的访问。
+  </li>
 </ul>
 
 

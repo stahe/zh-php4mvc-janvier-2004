@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/zh-php4mvc-janvier-2004/webphp-e-mvc-aiaanga.html">
+        <link rel="canonical" href="https://stahe.github.io/zh-php4mvc-janvier-2004/iu-webphp-e-mvc-aiaanga.html">
       
       
-        <link rel="prev" href="ai-webphp-ingonghenguhonghiong-mvc-iaou.html">
+        <link rel="prev" href="aiwebphpingonghonghiongmvciaou.html">
       
       
         <link rel="next" href="ongongonghii.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>2. Web/PHP 的 MVC 开发方法 - PHP4 Web 应用程序的 MVC 开发方法</title>
+        <title>2. 基于 Web/PHP 的 MVC 开发方法 - PHP4 Web 应用程序的 MVC 开发方法</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              2. Web/PHP 的 MVC 开发方法
+              2. 基于 Web/PHP 的 MVC 开发方法
             
           </span>
         </div>
@@ -303,14 +305,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ai-webphp-ingonghenguhonghiong-mvc-iaou.html" class="md-nav__link">
+      <a href="aiwebphpingonghonghiongmvciaou.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. 在 Web/PHP 应用程序中使用 MVC 架构
+    1. 在Web/PHP应用中使用MVC架构
   
 
     
@@ -339,14 +341,14 @@
         
       
       
-      <a href="webphp-e-mvc-aiaanga.html" class="md-nav__link md-nav__link--active">
+      <a href="iu-webphp-e-mvc-aiaanga.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Web/PHP 的 MVC 开发方法
+    2. 基于 Web/PHP 的 MVC 开发方法
   
 
     
@@ -431,35 +433,40 @@
 
 
 
-<p><a id="refheading29948107341754"></a></p>
-<h1 id="2-webphp-mvc">2. <span style="color: #365f91">Web/PHP 的 MVC 开发方法</span></h1>
-<p>在此，我们提出了一种开发遵循MVC架构的Web/PHP应用程序的方法。该方法仅作为入门参考，读者应根据自身偏好和需求进行调整。</p>
+<p><span id="refheading29948107341754" name="refheading29948107341754" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-webphp-mvc">2. <span style="color: #365f91">基于 Web/PHP 的 MVC 开发方法</span></h1>
+<p>本文提出了一种符合MVC架构的Web/PHP应用程序开发方法。此方法仅供参考，读者可根据自身喜好和需求进行调整。</p>
 <ol>
-<li>我们将首先定义应用程序的所有视图。这些视图即呈现给用户的网页。在设计视图时，我们将采用用户的视角。视图主要有三种类型：<ul>
-<li><strong>输入表单</strong>，用于收集用户信息。通常包含一个按钮，用于将输入的信息提交至服务器。</li>
-<li><strong>响应页面</strong>，仅用于向用户提供信息。该页面通常包含一个或多个链接，允许用户在其他页面上继续使用应用程序。</li>
-<li><strong>混合页面</strong>：控制器已向客户端发送了一个包含其生成的信息的页面。客户端将使用该页面向控制器提供来自用户的新信息。</li>
-</ul>
-</li>
-</ol>
-<ol start="2">
-  <li>每个视图都会生成一个 PHP 页面。针对每个视图：
+  <li>首先，我们将定义应用程序的所有视图。这些视图即呈现给用户的网页。在设计视图时，我们将站在用户的角度出发。视图主要分为三类：
     <ul>
-      <li>我们将设计页面的布局
+      <li>用于收集用户信息的<b>输入表单</b>。该表单通常配有一个按钮，用于将输入的信息发送至服务器。
       </li>
-      <li>我们将确定其中哪些部分是动态的：
+      <li>响应页面，仅用于向用户提供信息。该页面通常包含一个或多个链接，允许用户通过其他页面继续操作。
+      </li>
+      <li><b>混合页面</b>：控制器向客户端发送了一个包含其生成的信息的页面。该页面将用于客户端向控制器提供来自用户的新信息。
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<ol start="2">
+  <li>每个视图都会生成一个名为 PHP 的页面。对于每个页面：
+    <ul>
+      <li>我们将设计页面的外观
+      </li>
+      <li>我们将确定其中的动态部分：
         <ul>
-          <li>即控制器必须作为参数传递给 PHP 视图、供用户查看的信息。一个简单的解决方案如下：
+          <li>控制器需要作为参数传递给视图 PHP 的、供用户使用的信息。一个简单的解决方案如下：
             <ul>
-              <li>控制器将要提供给视图 V 的信息放入字典 <b>$dResponse</b> 中
+              <li>控制器将需要提供给视图 V 的信息放入字典 <b>$dReponse</b> 中
               </li>
-              <li>控制器渲染视图 V。如果该视图对应源文件 <b>V.</b>php，则只需通过 <b>include V.php</b> 语句即可实现渲染。
+              <li>控制器调用视图 V 进行显示。如果该视图对应源文件 V.php，则只需通过 <b>include V.php</b> 语句即可实现显示。
               </li>
-              <li>上述包含操作是在控制器内部进行的代码包含。由控制器填充的 <b>$dResponse</b> 字典可被 <b>V.php</b> 中的代码直接访问。
+              <li>上述包含操作是在控制器内部进行的代码包含。由控制器填充的字典 <b>$dReponse </b>可通过代码 <b>V.php</b> 直接访问。
               </li>
             </ul>
           </li>
-          <li>必须传输给主程序进行处理的输入数据。该数据必须包含在 HTML 表单中（<b>&lt;form&gt; 标签</b>）。
+          <li>需传输至主程序进行处理的输入数据。这些数据应属于表单 HTML（<b>标签 &lt;form&gt;</b>）的一部分。
           </li>
         </ul>
       </li>
@@ -468,27 +475,27 @@
 </ol>
 
 <ol start="3">
-  <li>我们可以将每个视图的输入/输出流程进行示意图化 
+  <li>我们可以将每个视图的输入/输出进行示意图化 
   </li>
 </ol>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000037500000083B3B63FBF.png" width="443" height="65" style="display:inline-block; margin:4px;width:11.709cm;height:1.732cm;" class="odt-zoomable" data-zoom-src="images/100000000000037500000083B3B63FBF.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000037500000083B3B63FBF.png" width="443" height="66" style="display:inline-block; margin:4px;width:11.709cm;height:1.734cm;" class="odt-zoomable" data-zoom-src="images/100000000000037500000083B3B63FBF.png" /></td></tr></table>
 
 <ul>
-  <li>输入是指控制器必须提供给 PHP 页面的数据
+  <li>输入是控制器需提供给页面 PHP 的数据
   </li>
-  <li>输出是指 PHP 页面必须提供给应用程序控制器的数据。它们是 HTML 表单的一部分，控制器将通过 <b>$_GET[&quot;param&quot;]</b>（GET 方法）或 <b>$_POST[&quot;param&quot;]</b>（POST 方法）等操作来获取它们。
+  <li>输出是页面 PHP 需提供给应用程序控制器的数据。 它们属于表单 HTML，控制器将通过类型为 <b>$_GET[&quot;param&quot;]</b> （方法 GET）或 <b>$_POST[&quot;param&quot;]</b>（方法 POST）来获取这些数据。
   </li>
 </ul>
 
 <ol start="4">
-  <li>通常，最终发送给客户端的页面并非单一视图，而是多个视图的组合。例如，发送给用户的页面可能如下所示：
+  <li>通常，发送给客户端的最终页面并非单个视图，而是多个视图的组合。例如，发送给用户的页面可能具有以下形式：
   </li>
 </ol>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000023D0000010983D41FDC.png" width="287" height="133" style="display:inline-block; margin:4px;width:7.581cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000023D0000010983D41FDC.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000023D0000010983D41FDC.png" width="287" height="133" style="display:inline-block; margin:4px;width:7.581cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000023D0000010983D41FDC.png" /></td></tr></table>
 
-<p>区域 1 可以是页眉横幅，区域 2 是菜单横幅，区域 3 是内容区域。在 PHP 中，可以通过以下 HTML/PHP 代码实现这种组合：</p>
+<p>区域 1 可以是标题栏，区域 2 是菜单栏，区域 3 是内容区。在 PHP 中，可以通过以下 HTML/PHP 代码实现该组合：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span><span class="cp">&lt;?php include zone1.php ?&gt;</span><span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
@@ -499,7 +506,7 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>您可以通过编写以下代码使该代码动态化：</p>
+<p>可以通过以下方式使该代码动态化：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span><span class="cp">&lt;?php include $dReponse[&#39;urlZone1&#39;] ?&gt;</span><span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
@@ -510,7 +517,7 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>这种视图组合可以是发送给用户的响应的唯一格式。在这种情况下，每次向客户端发送响应时，都必须在显示响应页面之前，将三个URL加载到三个区域中。我们可以将这个示例推广，假设响应页面有多种可能的模板。因此，对客户端的响应必须：</p>
+<p>这种视图组合可能是向用户返回的唯一响应格式。在这种情况下，每次向客户端返回响应时，都必须先将三个 URL 加载到三个区域中，然后才能显示响应页面。我们可以将这个示例推广，假设响应页面有多种可能的模板。因此，向客户端返回的响应必须：</p>
 <ul>
   <li>确定要使用的模板
   </li>
@@ -520,13 +527,13 @@
   </li>
 </ul>
 
-<ol start="5">
-  <li>我们将为每个响应模板编写 PHP/HTML 代码。其代码通常很简单。上述示例的代码可以是：
+<ol>
+  <li>我们将编写每个响应模板的代码 PHP/HTML。其代码通常很简单。上例中的代码可以是：
   </li>
 </ol>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">&lt;?php</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="c1">// initializations for testing without a controller</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="c1">// 用于无控制器测试的初始化</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="o">...</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="cp">?&gt;</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="x">&lt;html&gt;</span>
@@ -547,43 +554,43 @@
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="x">  &lt;body&gt;</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="x">&lt;/html&gt;</span>
 </code></pre></div>
-<p>只要条件允许，我们会使用样式表，这样就可以在不修改 PHP/HTML 代码的情况下更改响应的“外观”。</p>
+<p>在可能的情况下，应使用样式表，以便在不修改代码 PHP/HTML 的前提下更改响应的“外观”。</p>
 <ol>
-  <li>我们将为每个基本视图编写 PHP/HTML 代码。这些代码通常采用以下形式：
+  <li>我们将为每个基本视图编写代码 PHP/HTML。该代码通常采用以下形式：
   </li>
 </ol>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">&lt;?php</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     <span class="c1">// a few initializations may be necessary, particularly in the debugging phase</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     <span class="c1">// 可能包含一些初始化代码，特别是在调试阶段</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">...</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">?&gt;</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="x">&lt;balise&gt;</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="x">...</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">         // here we&#39;ll try to minimize the php code</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">         // 此处将致力于精简 PHP 代码</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="x">&lt;/balise&gt;</span>
 </code></pre></div>
-<p>请注意，基本视图是嵌入在模板中的。其 HTML 代码已集成到模板的代码中。通常情况下，模板中已经包含了 &lt;html&gt;、&lt;head&gt; 和 &lt;body&gt; 这三个标签。因此，在基本视图中很少会看到这些标签。</p>
+<p>需要注意的是，一个基本视图会嵌入到一个模板中。其代码 HTML 会嵌入到该模板的代码内部。通常情况下，该模板中已经包含了 &lt;html&gt;、&lt;head&gt;、&lt;body&gt; 这些标签。因此，在基本视图中很少会看到这些标签。</p>
 <ol start="7">
-  <li>我们可以继续测试各种响应模板和基本视图
+  <li>可以对各种响应模型和基本视图进行测试
   </li>
 </ol>
 
 <ul>
-  <li>每个响应模板都会经过测试。如果模板命名为 <b>modele1.</b>php，我们将使用浏览器请求 URL<b> http://localhost/chemin/modele1.php</b>。该模板期望从控制器获取参数。在此，我们直接调用它，而非通过控制器。模板将无法收到预期的参数。为了仍能进行测试，我们将使用常量在模板的 PHP 页面中手动初始化预期的参数。
+  <li>每个响应模板都会被测试。如果某个模板名为 modele1.php，则需通过浏览器请求 URL<b> http://localhost/chemin/modele1.php</b>。该模板需要接收来自控制器的参数。 此处是直接调用该模型，而非通过控制器。模型将无法收到预期的参数。为了仍能进行测试，我们将使用常量在模型的 PHP 页面中自行初始化预期的参数。
   </li>
-  <li>每个模型以及所有基本视图均需进行测试。此时也是开发所用样式表初始元素的时机。
+  <li>每个模型以及所有基本视图都将以此方式进行测试。此时也是制定所用样式表初始内容的时机。
   </li>
 </ul>
 
 <ol start="8">
-  <li>接下来，我们编写应用程序逻辑：
+  <li>接下来编写应用程序的业务逻辑：
   </li>
 </ol>
 <ul>
-  <li>控制器（即主程序）通常处理多个操作。要执行的操作必须在接收到的请求中定义。这可以通过请求参数来实现，此处我们将该参数命名为 `<b>action</b>`：
+  <li>控制器（或主程序）通常管理多个操作。传入的请求中必须明确指定要执行的操作。这可以通过请求参数实现，此处我们将该参数命名为 <b>action</b>：
     <ul>
-      <li>如果请求来自表单（&lt;form&gt;），该参数可以是一个隐藏的表单参数： 
+      <li>如果请求来自表单（&lt;form&gt;），该参数可以是表单的隐藏参数： 
       </li>
     </ul>
   </li>
@@ -595,9 +602,9 @@
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <ul>
-  <li>（待续）
+  <li>（续）
     <ul>
-      <li>如果请求来自链接，您可以按以下方式进行配置：
+      <li>如果请求来自一个链接，可以对其进行配置：
       </li>
     </ul>
   </li>
@@ -605,14 +612,14 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a> <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/C/main.php?action=uneAction&quot;</span><span class="p">&gt;</span>lien<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>控制器可以先读取该参数的值，然后将请求的处理委托给负责处理此类请求的模块。这里我们假设一切都由一个名为 <strong>main.php</strong> 的脚本控制。如果应用程序需要处理 <strong>action1</strong>、<strong>action2</strong>、...、<strong>actionx</strong> 等操作，可以在控制器中为每个操作创建一个函数。如果操作数量较多，这可能会导致控制器变得臃肿。 另一种做法是创建 <strong>action1.php</strong>、<strong>action2.php</strong>、...、<strong>actionx.php</strong> 等脚本，分别负责处理每个操作。负责处理 <strong>actionx</strong> 操作的控制器只需使用 <strong>include &quot;actionx.php&quot;</strong> 之类的指令，从对应的脚本中加载代码即可。这种方法的优势在于，开发工作是在控制器代码之外进行的。因此，开发团队的每位成员都可以相对独立地处理 <strong>action</strong>x 操作的脚本。 在运行时将 <strong>actionx.php</strong> 脚本的代码包含到控制器代码中，还具有减少加载到内存中的代码量的优势。只有处理当前操作的代码会被加载。这种代码包含方式意味着控制器变量可能会与操作脚本中的变量发生冲突。我们将看到，我们可以将控制器变量限制为少数几个明确定义的变量，而脚本中应避免使用这些变量。</p>
+<p>控制器可以先读取该参数的值，然后将请求的处理委托给负责处理此类请求的模块。这里我们假设一切都由一个名为 <strong>main.php</strong> 的脚本控制。如果应用程序需要处理 <strong>action1</strong>、<strong>action2</strong>、...、 <strong>actionx</strong>，可以在控制器内为每个操作创建一个函数。如果操作数量众多，可能会导致控制器变得臃肿。也可以创建 <strong>action1.php</strong>、<strong>action2.php</strong>、...、<strong>actionx.php</strong> 等脚本，分别负责处理各个操作。需要处理操作 <strong>actionx</strong> 的控制器只需通过类似 <strong>include &quot;actionx.php&quot;</strong> 的语句加载相应的脚本代码。这种方法的优势在于，开发工作是在控制器代码之外进行的。 因此，开发团队的每位成员都可以相对独立地处理 <strong>actionx</strong> 操作的脚本。在运行时将脚本代码 <strong>actionx.php</strong> 包含到控制器代码中，还具有减轻内存中加载代码量的优势。 只有当前操作的处理代码会被加载。这种代码包含方式会导致控制器变量与操作脚本中的变量发生冲突。我们将看到，我们可以将控制器变量限制为几个明确定义的变量，并避免在脚本中使用这些变量。</p>
 <ul>
-  <li>我们将系统地将业务逻辑或访问持久化数据的代码隔离到独立的模块中。控制器充当一种团队领导者的角色，接收来自其客户端（Web 客户端）的请求，并由最合适的实体（业务模块）来执行这些请求。 在编写控制器时，我们将确定待开发的业务模块的接口。这适用于需要构建这些业务模块的情况。如果它们已经存在，那么控制器将适配这些现有模块的接口。
+  <li>我们将系统地将业务代码或访问持久化数据的代码隔离在独立的模块中。控制器就像一位团队负责人，接收来自客户（Web客户端）的请求，并将其分配给最合适的人员（业务模块）执行。 在编写控制器时，需确定待开发的业务模块接口。此步骤仅适用于需新建业务模块的情况。若业务模块已存在，则控制器将适配这些现有模块的接口。
   </li>
 </ul>
 
-<ol>
-  <li>我们将编写控制器所需的业务模块的骨架。例如，如果控制器使用一个返回字符串数组的 <b>`getCodes`</b> 模块，我们最初可以简单地编写：
+<ol start="4">
+  <li>我们将编写控制器所需业务模块的框架。例如，如果控制器使用一个返回字符串数组的模块 getCodes，那么起初只需编写：
   </li>
 </ol>
 
@@ -621,19 +628,19 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">}</span>
 </code></pre></div>
 <ol start="10">
-  <li>接下来，我们可以开始测试控制器及相关 PHP 脚本：
+  <li>随后即可开始测试控制器及相关的 PHP 脚本：
   </li>
 </ol>
 
 <ul>
-  <li>应用程序所需的控制器、操作脚本、模型、视图以及资源（如图片等）都放置在与应用程序 <b>C</b> 上下文关联的 <b>DC</b> 文件夹中。 
+  <li>控制器、操作脚本、模型、视图以及应用程序所需的资源（图片等）都放置在与应用程序上下文 <b>C</b> 关联的 <b>DC</b> 文件夹中。 
   </li>
-  <li>完成上述操作后，对应用程序进行测试并修正初始错误。如果 <b>main.php </b>是控制器<b>，C </b>是应用程序上下文，我们将请求 URL<b> http://localhost/C/main.php</b>。本阶段结束时，应用程序架构即可正常运行。鉴于若未使用通常需要付费的高级开发环境，可用的调试工具寥寥无几，因此此测试阶段可能颇具挑战性。 您可以使用 <b>echo &quot;message&quot;</b> 语句，该语句会写入发送给客户端的 HTML 流中，从而显示在浏览器呈现的网页上。
+  <li>完成上述操作后，将对应用程序进行测试并修正初始错误。若main.php为控制器<b>且C</b>为应用程序上下文，则需调用URL<b> http://localhost/C/main.php</b>。 该阶段结束时，应用程序架构即可投入运行。鉴于若不使用通常需要付费的高级开发环境，可用的调试工具十分有限，因此此测试阶段可能较为棘手。 我们可以借助 <b>echo &quot;message&quot;</b> 语句，这些语句会写入发送给客户端的 HTML 数据流中，因此也会显示在浏览器呈现的网页上。
   </li>
 </ul>
 
 <ol>
-  <li>最后，我们编写控制器所需的业务类。这通常涉及标准 PHP 类的开发，这类类通常独立于任何 Web 应用程序。首先，我们会在该环境之外进行测试，例如使用控制台应用程序。业务类编写完成后，我们会将其集成到 Web 应用程序的部署架构中，并测试其是否正确集成。我们对每个业务类都按此方式进行操作。
+  <li>最后编写控制器所需的业务类。这通常是经典的 PHP 类开发，通常独立于任何 Web 应用程序。首先将在该环境之外对其进行测试，例如使用控制台应用程序。 当业务类编写完成后，将其集成到Web应用程序的部署架构中，并测试其集成是否正确。我们将对每个业务类都进行此操作。
   </li>
 </ol>
 
